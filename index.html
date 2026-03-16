@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>2026 宿霧探險手冊</title>
+  
+  <!-- iOS PWA 模式設定：讓它看起來像真的 App -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="宿霧2026">
+
+  <style>
+    :root {
+      --ocean: #0ea5e9;
+      --deep-blue: #0369a1;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --tag-bg: #e0f2fe;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    
+    body {
+      margin: 0;
+      font-family: -apple-system, system-ui, sans-serif;
+      background-color: var(--bg);
+      padding-bottom: 120px;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    /* 頂部視覺區 */
+    .hero {
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+      padding: calc(60px + env(safe-area-inset-top)) 24px 60px;
+      color: white;
+      text-align: center;
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+    }
+
+    .hero h1 { margin: 0; font-size: 32px; font-weight: 900; letter-spacing: -1px; }
+    .hero p { margin: 8px 0 0; opacity: 0.9; font-size: 14px; font-weight: 600; letter-spacing: 1px; }
+
+    .container { padding: 0 16px; margin-top: -35px; }
+
+    /* 頁面切換機制 */
+    .page { display: none; animation: fadeIn 0.3s ease; }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* 行程卡片樣式 */
+    .card {
+      background: var(--card);
+      border-radius: 28px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(0,0,0,0.03);
+    }
+
+    .day-badge {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--deep-blue);
+      padding: 6px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .day-title { font-size: 22px; font-weight: 900; margin-bottom: 20px; color: #1e293b; }
+
+    /* 時間軸 */
+    .timeline { position: relative; padding-left: 24px; border-left: 2px solid #f1f5f9; margin-left: 8px; }
+    .item { position: relative; margin-bottom: 20px; }
+    .item::before {
+      content: ''; position: absolute; left: -31px; top: 6px;
+      width: 12px; height: 12px; background: var(--ocean);
+      border-radius: 50%; border: 3px solid white; box-shadow: 0 0 0 2px var(--tag-bg);
+    }
+    .time { font-size: 13px; font-weight: 800; color: var(--ocean); margin-bottom: 2px; }
+    .content-text { font-size: 16px; font-weight: 700; color: #334155; }
+    .desc { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+
+    /* 連結按鈕 */
+    .hotel-btn {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #f0f9ff; color: var(--deep-blue);
+      text-decoration: none; padding: 16px 20px; border-radius: 18px;
+      font-size: 15px; font-weight: 800; margin-top: 15px;
+      border: 1px solid #bae6fd;
+    }
+
+    /* 底部導覽欄 */
+    .nav-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+      display: flex; justify-content: space-around;
+      padding: 15px 10px calc(15px + env(safe-area-inset-bottom));
+      border-top: 1px solid #f1f5f9; z-index: 1000;
+    }
+    .nav-btn {
+      background: none; border: none; color: #94a3b8;
+      font-size: 11px; font-weight: 800;
+      display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1;
+    }
+    .nav-btn.active { color: var(--ocean); }
+    .nav-icon { font-size: 24px; }
+
+    /* 清單樣式 */
+    .check-item {
+      display: flex; align-items: center; gap: 12px; padding: 15px 0;
+      border-bottom: 1px solid #f8fafc; font-size: 15px; font-weight: 600;
+    }
+    .check-box { color: var(--ocean); font-size: 18px; }
+  </style>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0ea5e9">
+  <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+
+  <div class="hero">
+    <p>APRIL 12 - 18, 2026</p>
+    <h1>宿霧探險手冊</h1>
+  </div>
+
+  <div class="container">
+    
+    <!-- 行程頁面 -->
+    <div id="page-schedule" class="page active">
+      <div style="height: 25px;"></div>
+      
+      <!-- Day 1 -->
+      <div class="card">
+        <span class="day-badge">DAY 1 · 4/12 (日)</span>
+        <div class="day-title">啟程：前往薄荷島 ✈️</div>
+        <div class="timeline">
+          <div class="item">
+            <div class="time">08:10</div>
+            <div class="content-text">華航 CI705 起飛</div>
+            <div class="desc">桃園機場 T1 ➔ 宿霧 T2 (11:05 抵達)</div>
+          </div>
+          <div class="item">
+            <div class="time">14:00</div>
+            <div class="content-text">OceanJet 噴射快船</div>
+            <div class="desc">宿霧碼頭 Pier 1 ➔ 薄荷島 (約 2 小時)</div>
+          </div>
+        </div>
+        <a href="https://maps.google.com/?q=Henann+Resort+Alona+Beach" class="hotel-btn">
+          <span>🏨 入住 Henann Resort Alona</span>
+          <span>➔</span>
+        </a>
+      </div>
+
+      <!-- Day 2 -->
+      <div class="card">
+        <span class="day-badge">DAY 2 · 4/13 (一)</span>
+        <div class="day-title">震撼：沙丁魚風暴 🐟</div>
+        <div class="timeline">
+          <div class="item">
+            <div class="time">09:00</div>
+            <div class="content-text">Napaling Reef 浮潛</div>
+            <div class="desc">私人包車接送，觀賞壯觀沙丁魚與海龜</div>
+          </div>
+          <div class="item">
+            <div class="time">12:30</div>
+            <div class="content-text">午餐：BARWOO 韓式料理</div>
+            <div class="desc">必點炸醬麵、蒜蝦、芒果奶昔</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 3 -->
+      <div class="card">
+        <span class="day-badge">DAY 3 · 4/14 (二)</span>
+        <div class="day-title">奇觀：鯨鯊共游 🐋</div>
+        <div class="timeline">
+          <div class="item">
+            <div class="time">05:00</div>
+            <div class="content-text">出發 Lila 鯨鯊點</div>
+            <div class="desc">避開人潮，享受與溫柔巨獸共游時間</div>
+          </div>
+          <div class="item">
+            <div class="time">下午</div>
+            <div class="content-text">Alona Beach 自由活動</div>
+            <div class="desc">沙灘按摩、逛逛街、買小紀念品</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 4 -->
+      <div class="card">
+        <span class="day-badge">DAY 4 · 4/15 (三)</span>
+        <div class="day-title">經典：陸地巡禮 🐒</div>
+        <div class="timeline">
+          <div class="item">
+            <div class="content-text">巧克力丘 Chocolate Hills</div>
+            <div class="desc">登上景觀台看 1200 多座小山丘</div>
+          </div>
+          <div class="item">
+            <div class="content-text">眼鏡猴保護區 Tarsier</div>
+            <div class="desc">看世界上最小的靈長類動物</div>
+          </div>
+          <div class="item">
+            <div class="content-text">羅伯河遊船午餐</div>
+            <div class="desc">在熱帶雨林河道上享用菲式 Buffe</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 5 -->
+      <div class="card">
+        <span class="day-badge">DAY 5 · 4/16 (四)</span>
+        <div class="day-title">悠閒：渡假村時光 🍹</div>
+        <div class="timeline">
+          <div class="item">
+            <div class="content-text">Resort 設施享受</div>
+            <div class="desc">在 Henann 著名的多層泳池放鬆</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 6 -->
+      <div class="card">
+        <span class="day-badge">DAY 6 · 4/17 (五)</span>
+        <div class="day-title">回程：宿霧市區購物 🛍️</div>
+        <div class="timeline">
+          <div class="item">
+            <div class="time">上午</div>
+            <div class="content-text">搭船返回宿霧市</div>
+            <div class="desc">OceanJet 回到宿霧本島</div>
+          </div>
+          <div class="item">
+            <div class="time">下午</div>
+            <div class="content-text">SM Seaside 或 Ayala 購物</div>
+            <div class="desc">購買伴手禮 (芒果乾、香蕉乾等)</div>
+          </div>
+        </div>
+        <a href="https://maps.google.com/?q=Holiday+Inn+Cebu+City" class="hotel-btn">
+          <span>🏨 入住 Holiday Inn Cebu</span>
+          <span>➔</span>
+        </a>
+      </div>
+
+      <!-- Day 7 -->
+      <div class="card">
+        <span class="day-badge">DAY 7 · 4/18 (六)</span>
+        <div class="day-title">歸途：美好回憶 🏠</div>
+        <div class="timeline">
+          <div class="item">
+            <div class="time">09:30</div>
+            <div class="content-text">出發前往機場</div>
+            <div class="desc">宿霧機場 T2</div>
+          </div>
+          <div class="item">
+            <div class="time">12:05</div>
+            <div class="content-text">華航 CI706 起飛</div>
+            <div class="desc">14:55 抵達桃園國際機場</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 清單頁面 -->
+    <div id="page-list" class="page">
+      <div style="height: 40px;"></div>
+      <div class="card">
+        <div class="day-title">🎒 行前必備清單</div>
+        <div class="check-item"><span class="check-box">☑</span> 護照 (正本) & 簽證 (紙本列印)</div>
+        <div class="check-item"><span class="check-box">☑</span> eTravel QR Code (手機截圖)</div>
+        <div class="check-item"><span class="check-box">☑</span> 披索現金 (非常重要，島上刷卡不便)</div>
+        <div class="check-item"><span class="check-box">☑</span> 航班 & 飯店 預訂憑證</div>
+        <div class="check-item"><span class="check-box">☑</span> 海洋友善防曬乳 / 手機防水袋</div>
+        <div class="check-item"><span class="check-box">☑</span> 轉接頭 (菲律賓多為兩孔扁平)</div>
+      </div>
+    </div>
+
+  </div>
+
+  <nav class="nav-bar">
+    <button id="btn-schedule" class="nav-btn active" onclick="showPage('schedule')">
+      <span class="nav-icon">📅</span>
+      <span>詳細行程</span>
+    </button>
+    <button id="btn-list" class="nav-btn" onclick="showPage('list')">
+      <span class="nav-icon">🎒</span>
+      <span>行前清單</span>
+    </button>
+  </nav>
+
+  <script>
+    function showPage(pageId) {
+      // 隱藏所有頁面
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      // 顯示目標頁面
+      document.getElementById('page-' + pageId).classList.add('active');
+      
+      // 更新按鈕狀態
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('btn-' + pageId).classList.add('active');
+      
+      // 置頂
+      window.scrollTo(0, 0);
+    }
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>
