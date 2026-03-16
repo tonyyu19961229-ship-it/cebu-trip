@@ -1,404 +1,204 @@
-export default function CebuTripMobileApp() {
-  const trip = {
-    title: "Cebu Trip Companion",
-    subtitle: "Apr 12 – Apr 18 · 4 Travelers",
-    heroNote: "Cebu + Bohol Travel App",
-    weatherHint: "Sunny beach days, early tour mornings, flexible ferry return.",
-    overview: {
-      outboundFlight: "CI705 · 08:10 TPE → 11:05 CEB",
-      returnFlight: "CI706 · 12:05 CEB → 14:55 TPE",
-      boholHotel: "Henann Resort Alona Beach · Apr 12–17",
-      cebuHotel: "Holiday Inn Cebu City · Apr 17–18",
-    },
-    quickTickets: [
-      { label: "OceanJet Ferry", note: "Apr 12 · 14:00 Cebu → Tagbilaran" },
-      { label: "Sardine Run", note: "Apr 13 · Napaling Reef" },
-      { label: "Whale Shark Tour", note: "Apr 14 · Oslob" },
-      { label: "Countryside Tour", note: "Apr 15 · Bohol Day Tour" },
-    ],
-    highlights: [
-      "Napaling Reef Sardine Run",
-      "Oslob Whale Shark Experience",
-      "Chocolate Hills & Tarsier",
-      "Alona Beach Stay",
-    ],
-    maps: [
-      ["Henann Resort Alona Beach", "https://www.google.com/maps/search/?api=1&query=Henann+Resort+Alona+Beach"],
-      ["Holiday Inn Cebu City", "https://www.google.com/maps/search/?api=1&query=Holiday+Inn+Cebu+City"],
-      ["Napaling Reef", "https://www.google.com/maps/search/?api=1&query=Napaling+Reef"],
-      ["BARWOO", "https://www.google.com/maps/search/?api=1&query=BARWOO+Panglao+Bohol"],
-      ["SM Seaside City Cebu", "https://www.google.com/maps/search/?api=1&query=SM+Seaside+City+Cebu"],
-      ["Ayala Center Cebu", "https://www.google.com/maps/search/?api=1&query=Ayala+Center+Cebu"],
-      ["TOWN SILOG Kitchenette", "https://www.google.com/maps/search/?api=1&query=TOWN+SILOG+Kitchenette+Oslob"],
-      ["Tagbilaran Port", "https://www.google.com/maps/search/?api=1&query=Tagbilaran+Port"],
-      ["Cebu Port", "https://www.google.com/maps/search/?api=1&query=Cebu+Port"],
-    ],
-    days: [
-      {
-        id: 1,
-        date: "Apr 12",
-        title: "Taipei → Cebu → Bohol",
-        badge: "Travel Day",
-        gradient: "from-sky-500 via-cyan-500 to-blue-600",
-        icon: "✈️",
-        summary: "Morning flight, afternoon OceanJet ferry, then check in at Henann Resort.",
-        timeline: [
-          { time: "08:10", title: "Flight CI705 departs TPE", detail: "Taiwan Taoyuan International Airport T1" },
-          { time: "11:05", title: "Arrive in Cebu", detail: "Mactan-Cebu International Airport T2" },
-          { time: "14:00", title: "OceanJet ferry to Bohol", detail: "Cebu → Tagbilaran · 4 travelers" },
-          { time: "Evening", title: "Check in at Henann Resort Alona Beach", detail: "Stay in Panglao until Apr 17" },
-        ],
-        places: ["Cebu Port", "Tagbilaran Port", "Henann Resort Alona Beach"],
-        food: [],
-      },
-      {
-        id: 2,
-        date: "Apr 13",
-        title: "Sardine Run Day",
-        badge: "Activity",
-        gradient: "from-teal-500 via-cyan-500 to-sky-600",
-        icon: "🐟",
-        summary: "Napaling Reef sardine experience with hotel pickup and a free afternoon after return.",
-        timeline: [
-          { time: "08:00", title: "Pickup / depart", detail: "Vehicle pickup from hotel" },
-          { time: "09:00", title: "Arrive at Napaling Reef", detail: "Prepare for entry" },
-          { time: "09:30", title: "Sardine Run", detail: "Main activity" },
-          { time: "12:00", title: "Wrap up / head back", detail: "Return transfer" },
-          { time: "12:30–13:00", title: "Back to hotel", detail: "Free time after trip" },
-        ],
-        places: ["Napaling Reef", "Alona Beach"],
-        food: ["BARWOO · Panglao, Bohol"],
-      },
-      {
-        id: 3,
-        date: "Apr 14",
-        title: "Oslob Whale Shark Day",
-        badge: "Early Start",
-        gradient: "from-blue-500 via-indigo-500 to-violet-600",
-        icon: "🐋",
-        summary: "Very early departure, boat ride at 06:30, lunch around midday, return to hotel around 15:00.",
-        timeline: [
-          { time: "05:00", title: "Depart from hotel", detail: "Early pickup" },
-          { time: "06:30", title: "Board boat", detail: "Transfer for whale shark activity" },
-          { time: "07:00", title: "Whale shark experience", detail: "Main activity window" },
-          { time: "12:00", title: "Lunch break", detail: "Flexible depending on operator flow" },
-          { time: "15:00", title: "Return to hotel", detail: "Estimated arrival back at resort" },
-        ],
-        places: ["Oslob", "Whale Shark Area"],
-        food: ["TOWN SILOG Kitchenette · Oslob"],
-      },
-      {
-        id: 4,
-        date: "Apr 15",
-        title: "Bohol Countryside Tour",
-        badge: "Tour",
-        gradient: "from-emerald-500 via-green-500 to-lime-600",
-        icon: "🐒",
-        summary: "A classic countryside day with tarsiers, river views, and Chocolate Hills.",
-        timeline: [
-          { time: "09:00", title: "Meet / depart", detail: "Tour meetup time" },
-          { time: "AM", title: "Tarsier Sanctuary", detail: "See the tarsiers" },
-          { time: "Midday", title: "Loboc River", detail: "River stop / lunch area" },
-          { time: "PM", title: "Chocolate Hills", detail: "Main scenic stop" },
-          { time: "PM", title: "Baclayon Church", detail: "Optional cultural stop" },
-        ],
-        places: ["Chocolate Hills", "Tarsier Sanctuary", "Loboc River", "Baclayon Church"],
-        food: [],
-      },
-      {
-        id: 5,
-        date: "Apr 16",
-        title: "Free Day in Panglao",
-        badge: "Flexible",
-        gradient: "from-amber-400 via-orange-400 to-rose-500",
-        icon: "🏝️",
-        summary: "Open day for beach, reef, slow morning, and a good dinner plan.",
-        timeline: [
-          { time: "Morning", title: "Slow start", detail: "Beach / resort time" },
-          { time: "Daytime", title: "Optional sightseeing", detail: "Pick any nearby spot" },
-          { time: "Evening", title: "Dinner / relax", detail: "Flexible安排" },
-        ],
-        places: ["Alona Beach", "Dumaluan Beach", "Napaling Reef", "SM Seaside City Cebu", "Ayala Center Cebu"],
-        food: ["BARWOO · Panglao, Bohol"],
-      },
-      {
-        id: 6,
-        date: "Apr 17",
-        title: "Bohol → Cebu",
-        badge: "Transfer",
-        gradient: "from-slate-500 via-sky-500 to-cyan-500",
-        icon: "⛴️",
-        summary: "Wake up and leave flexibly by ferry, then overnight in Cebu City.",
-        timeline: [
-          { time: "Morning", title: "Check out from Henann Resort", detail: "Flexible departure" },
-          { time: "Morning", title: "OceanJet ferry to Cebu", detail: "Tagbilaran → Cebu" },
-          { time: "Later", title: "Check in at Holiday Inn Cebu City", detail: "One-night stay" },
-        ],
-        places: ["Tagbilaran Port", "Cebu Port", "Holiday Inn Cebu City"],
-        food: [],
-      },
-      {
-        id: 7,
-        date: "Apr 18",
-        title: "Cebu → Taipei",
-        badge: "Return",
-        gradient: "from-indigo-500 via-sky-500 to-cyan-400",
-        icon: "🛫",
-        summary: "Final morning in Cebu, then flight back to Taiwan.",
-        timeline: [
-          { time: "12:05", title: "Flight CI706 departs Cebu", detail: "Mactan-Cebu International Airport T2" },
-          { time: "14:55", title: "Arrive in Taipei", detail: "Taiwan Taoyuan International Airport T1" },
-        ],
-        places: ["Mactan-Cebu International Airport"],
-        food: [],
-      },
-    ],
-    checklist: [
-      "Passport / ID ready",
-      "Flight booking screenshots saved",
-      "OceanJet voucher ready",
-      "Hotel bookings saved",
-      "Whale shark clothes + towel prepared",
-      "Cash ready for meals / local transport",
-    ],
-    tips: [
-      "Keep ferry vouchers and booking screenshots ready before port arrival.",
-      "Apr 14 is the earliest start day. Prepare clothes, cash, and water the night before.",
-      "Apr 17 ferry time is flexible, so keep that day open in the morning.",
-      "Useful food pins saved: BARWOO in Panglao, TOWN SILOG Kitchenette in Oslob.",
-    ],
-  };
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cebu Trip Companion</title>
 
-  return (
-    <div className="min-h-screen bg-[radial-gradient(circle_at_top,_#dff7ff,_#eff6ff_40%,_#f8fafc_75%)] text-slate-900">
-      <div className="mx-auto max-w-md pb-28">
-        <header className="sticky top-0 z-30 overflow-hidden rounded-b-[2.5rem] bg-gradient-to-br from-cyan-500 via-sky-500 to-blue-700 px-5 pb-6 pt-5 text-white shadow-[0_16px_40px_rgba(14,165,233,0.32)]">
-          <div className="absolute inset-0 opacity-20">
-            <div className="absolute -right-10 -top-8 h-32 w-32 rounded-full bg-white blur-2xl" />
-            <div className="absolute left-4 top-20 h-24 w-24 rounded-full bg-cyan-200 blur-2xl" />
-          </div>
-          <div className="relative">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.24em] text-cyan-100">Travel App</div>
-            <div className="mt-3 flex items-start justify-between gap-3">
-              <div>
-                <h1 className="text-3xl font-bold leading-tight">{trip.title}</h1>
-                <p className="mt-1 text-sm text-cyan-50">{trip.subtitle}</p>
-              </div>
-              <div className="rounded-2xl bg-white/15 px-3 py-2 text-2xl backdrop-blur">🌊</div>
-            </div>
+<style>
 
-            <div className="mt-4 rounded-[1.75rem] border border-white/15 bg-white/12 p-4 backdrop-blur-xl">
-              <div className="flex items-center justify-between gap-3">
-                <div>
-                  <div className="text-sm font-semibold">{trip.heroNote}</div>
-                  <div className="mt-1 text-xs text-cyan-100">{trip.weatherHint}</div>
-                </div>
-                <div className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-cyan-50">Ready</div>
-              </div>
-
-              <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
-                <GlassMini label="Outbound" value={trip.overview.outboundFlight} />
-                <GlassMini label="Return" value={trip.overview.returnFlight} />
-                <GlassMini label="Bohol Stay" value={trip.overview.boholHotel} />
-                <GlassMini label="Cebu Stay" value={trip.overview.cebuHotel} />
-              </div>
-            </div>
-          </div>
-        </header>
-
-        <main className="space-y-4 px-4 pt-4">
-          <section className="grid grid-cols-2 gap-3">
-            <SoftCard title="Trip Highlights" subtitle="Best moments">
-              <div className="space-y-2">
-                {trip.highlights.map((item) => (
-                  <div key={item} className="rounded-2xl bg-white/80 px-3 py-2 text-sm text-slate-700 ring-1 ring-slate-200/70">
-                    {item}
-                  </div>
-                ))}
-              </div>
-            </SoftCard>
-
-            <SoftCard title="Checklist" subtitle="Before you go">
-              <div className="space-y-2">
-                {trip.checklist.slice(0, 4).map((item) => (
-                  <label key={item} className="flex items-start gap-2 rounded-2xl bg-white/80 px-3 py-2 text-sm ring-1 ring-slate-200/70">
-                    <input type="checkbox" className="mt-0.5 h-4 w-4 rounded" />
-                    <span className="text-slate-700">{item}</span>
-                  </label>
-                ))}
-              </div>
-            </SoftCard>
-          </section>
-
-          <SoftCard title="Tickets & Bookings" subtitle="Quick access items">
-            <div className="grid grid-cols-1 gap-2">
-              {trip.quickTickets.map((item) => (
-                <div key={item.label} className="rounded-2xl bg-gradient-to-r from-white to-slate-50 p-3 shadow-sm ring-1 ring-slate-200">
-                  <div className="text-sm font-semibold">{item.label}</div>
-                  <div className="mt-1 text-sm text-slate-500">{item.note}</div>
-                </div>
-              ))}
-            </div>
-          </SoftCard>
-
-          <SoftCard title="Useful Maps" subtitle="Quick tap targets for hotels, ports, and food">
-            <div className="grid grid-cols-1 gap-2">
-              {trip.maps.map(([label, url]) => (
-                <a key={label} href={url} target="_blank" rel="noreferrer" className="group rounded-2xl bg-white px-4 py-3 text-sm font-medium text-sky-700 shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:shadow-md">
-                  <div className="flex items-center justify-between gap-3">
-                    <span>{label}</span>
-                    <span className="text-base transition group-hover:translate-x-0.5">↗</span>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </SoftCard>
-
-          <SoftCard title="Daily Plan" subtitle="Beautiful timeline view">
-            <div className="space-y-4">
-              {trip.days.map((day) => (
-                <article key={day.id} className="overflow-hidden rounded-[1.75rem] bg-white shadow-[0_10px_30px_rgba(15,23,42,0.06)] ring-1 ring-slate-200">
-                  <div className={`bg-gradient-to-r ${day.gradient} px-4 py-4 text-white`}>
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <div className="text-xs font-semibold uppercase tracking-[0.16em] text-white/80">{day.date}</div>
-                        <div className="mt-1 flex items-center gap-2">
-                          <span className="text-2xl">{day.icon}</span>
-                          <h2 className="text-lg font-bold leading-snug">{day.title}</h2>
-                        </div>
-                        <p className="mt-2 text-sm text-white/90">{day.summary}</p>
-                      </div>
-                      <span className="shrink-0 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
-                        {day.badge}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="px-4 py-4">
-                    <div className="relative ml-3 space-y-3 before:absolute before:bottom-2 before:left-[20px] before:top-2 before:w-px before:bg-slate-200">
-                      {day.timeline.map((item, idx) => (
-                        <div key={`${day.id}-${idx}`} className="relative flex gap-3 pl-8">
-                          <div className="absolute left-[12px] top-4 h-4 w-4 rounded-full border-4 border-white bg-sky-500 shadow" />
-                          <div className="w-16 shrink-0 rounded-2xl bg-sky-50 px-2 py-2 text-center text-xs font-bold text-sky-700 ring-1 ring-sky-100">
-                            {item.time}
-                          </div>
-                          <div className="min-w-0 flex-1 rounded-2xl bg-slate-50 px-3 py-3 ring-1 ring-slate-200">
-                            <div className="text-sm font-semibold">{item.title}</div>
-                            <div className="mt-1 text-sm text-slate-600">{item.detail}</div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    {day.places.length > 0 && (
-                      <div className="mt-4">
-                        <div className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Spots</div>
-                        <div className="flex flex-wrap gap-2">
-                          {day.places.map((place) => {
-                            const mapLink = trip.maps.find(([label]) => label === place)?.[1];
-                            return mapLink ? (
-                              <a
-                                key={place}
-                                href={mapLink}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 ring-1 ring-emerald-100 transition hover:bg-emerald-100"
-                              >
-                                {place} ↗
-                              </a>
-                            ) : (
-                              <span key={place} className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 ring-1 ring-emerald-100">
-                                {place}
-                              </span>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    )}
-
-                    {day.food.length > 0 && (
-                      <div className="mt-4">
-                        <div className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Food</div>
-                        <div className="space-y-2">
-                          {day.food.map((food) => {
-                            const mapLink = trip.maps.find(([label]) => food.includes(label))?.[1];
-                            return mapLink ? (
-                              <a
-                                key={food}
-                                href={mapLink}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="block rounded-2xl bg-amber-50 px-3 py-2 text-sm text-amber-800 ring-1 ring-amber-100 transition hover:bg-amber-100"
-                              >
-                                {food} ↗
-                              </a>
-                            ) : (
-                              <div key={food} className="rounded-2xl bg-amber-50 px-3 py-2 text-sm text-amber-800 ring-1 ring-amber-100">
-                                {food}
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </article>
-              ))}
-            </div>
-          </SoftCard>
-
-          <section className="grid grid-cols-1 gap-4">
-            <SoftCard title="Trip Tips" subtitle="Things worth remembering">
-              <div className="space-y-2">
-                {trip.tips.map((tip, idx) => (
-                  <div key={idx} className="rounded-2xl bg-white p-3 text-sm shadow-sm ring-1 ring-slate-200">
-                    {tip}
-                  </div>
-                ))}
-              </div>
-            </SoftCard>
-          </section>
-        </main>
-
-        <nav className="fixed bottom-0 left-0 right-0 z-30 border-t border-slate-200 bg-white/80 backdrop-blur-xl">
-          <div className="mx-auto grid max-w-md grid-cols-4 gap-2 px-4 py-3 text-center text-[11px] text-slate-500">
-            <NavPill label="Overview" emoji="🌊" active />
-            <NavPill label="Days" emoji="🗓️" />
-            <NavPill label="Maps" emoji="📍" />
-            <NavPill label="Tips" emoji="✨" />
-          </div>
-        </nav>
-      </div>
-    </div>
-  );
+body{
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto;
+background:#eef6ff;
+margin:0;
+padding:20px;
 }
 
-function SoftCard({ title, subtitle, children }) {
-  return (
-    <section className="rounded-[1.75rem] border border-white/70 bg-white/70 p-4 shadow-[0_10px_30px_rgba(15,23,42,0.05)] backdrop-blur-xl ring-1 ring-slate-200/70">
-      <div className="mb-3">
-        <h3 className="text-lg font-bold">{title}</h3>
-        <p className="text-sm text-slate-500">{subtitle}</p>
-      </div>
-      {children}
-    </section>
-  );
+.header{
+background:linear-gradient(135deg,#0ea5e9,#2563eb);
+color:white;
+padding:25px;
+border-radius:20px;
+margin-bottom:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
 }
 
-function GlassMini({ label, value }) {
-  return (
-    <div className="rounded-2xl border border-white/10 bg-white/12 p-3 backdrop-blur">
-      <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-cyan-100">{label}</div>
-      <div className="mt-1 text-xs leading-5 text-white">{value}</div>
-    </div>
-  );
+.title{
+font-size:26px;
+font-weight:bold;
 }
 
-function NavPill({ label, emoji, active = false }) {
-  return (
-    <div className={`rounded-2xl px-2 py-2 font-medium ${active ? "bg-sky-100 text-sky-700" : "bg-slate-100 text-slate-500"}`}>
-      <div>{emoji}</div>
-      <div className="mt-1">{label}</div>
-    </div>
-  );
+.subtitle{
+opacity:0.9;
+margin-top:4px;
 }
+
+.card{
+background:white;
+border-radius:18px;
+padding:18px;
+margin-bottom:18px;
+box-shadow:0 6px 18px rgba(0,0,0,0.08);
+}
+
+.day{
+font-size:13px;
+color:#0ea5e9;
+font-weight:bold;
+margin-bottom:8px;
+}
+
+.activity{
+margin:10px 0;
+padding-left:10px;
+border-left:3px solid #0ea5e9;
+}
+
+.time{
+color:#0ea5e9;
+font-weight:bold;
+}
+
+.link{
+display:inline-block;
+margin-top:5px;
+color:#2563eb;
+text-decoration:none;
+font-weight:600;
+}
+
+.link:hover{
+text-decoration:underline;
+}
+
+.maps a{
+display:block;
+padding:10px;
+background:#f1f5f9;
+border-radius:10px;
+margin-bottom:8px;
+text-decoration:none;
+color:#1e3a8a;
+font-weight:600;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<div class="title">Cebu Trip Companion 🌊</div>
+<div class="subtitle">Apr 12 – Apr 18 · 4 Travelers</div>
+</div>
+
+
+<div class="card">
+<h3>Useful Maps</h3>
+
+<div class="maps">
+
+<a href="https://www.google.com/maps/search/?api=1&query=Napaling+Reef" target="_blank">
+Napaling Reef 🐟
+</a>
+
+<a href="https://www.google.com/maps/search/?api=1&query=BARWOO+Panglao+Bohol" target="_blank">
+BARWOO 韓式料理 🍜
+</a>
+
+<a href="https://www.google.com/maps/search/?api=1&query=SM+Seaside+City+Cebu" target="_blank">
+SM Seaside City Cebu 🛍
+</a>
+
+<a href="https://www.google.com/maps/search/?api=1&query=Ayala+Center+Cebu" target="_blank">
+Ayala Center Cebu 🏬
+</a>
+
+</div>
+</div>
+
+
+
+<div class="card">
+
+<div class="day">DAY 2 · 4/13</div>
+
+<h3>震撼：沙丁魚風暴 🐟</h3>
+
+<div class="activity">
+<div class="time">09:00</div>
+Napaling Reef 浮潛
+<br>
+<a class="link"
+href="https://www.google.com/maps/search/?api=1&query=Napaling+Reef"
+target="_blank">
+導航 →
+</a>
+</div>
+
+<div class="activity">
+<div class="time">12:30</div>
+午餐：BARWOO 韓式料理
+<br>
+<a class="link"
+href="https://www.google.com/maps/search/?api=1&query=BARWOO+Panglao+Bohol"
+target="_blank">
+導航 →
+</a>
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<div class="day">DAY 3 · 4/14</div>
+
+<h3>奇觀：鯨鯊共游 🐋</h3>
+
+<div class="activity">
+<div class="time">05:00</div>
+出發 Lila 鯨鯊點
+</div>
+
+<div class="activity">
+下午
+<br>
+Alona Beach 自由活動
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="day">Shopping</div>
+
+<h3>Cebu Shopping</h3>
+
+<div class="activity">
+SM Seaside City Cebu
+<br>
+<a class="link"
+href="https://www.google.com/maps/search/?api=1&query=SM+Seaside+City+Cebu"
+target="_blank">
+導航 →
+</a>
+</div>
+
+<div class="activity">
+Ayala Center Cebu
+<br>
+<a class="link"
+href="https://www.google.com/maps/search/?api=1&query=Ayala+Center+Cebu"
+target="_blank">
+導航 →
+</a>
+</div>
+
+</div>
+
+
+</body>
+</html>
